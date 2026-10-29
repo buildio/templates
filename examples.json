@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "examples": [
+    {
+      "id": "react",
+      "directory": "templates/react",
+      "language": "typescript",
+      "runtime": "nodejs",
+      "framework": "react",
+      "backend": null,
+      "port": 5100
+    },
+    {
+      "id": "nextjs",
+      "directory": "templates/nextjs",
+      "language": "typescript",
+      "runtime": "nodejs",
+      "framework": "nextjs",
+      "backend": null,
+      "port": 5101
+    },
+    {
+      "id": "tanstack",
+      "directory": "templates/tanstack",
+      "language": "typescript",
+      "runtime": "nodejs",
+      "framework": "tanstack",
+      "backend": null,
+      "port": 5102
+    },
+    {
+      "id": "solidjs",
+      "directory": "templates/solidjs",
+      "language": "typescript",
+      "runtime": "nodejs",
+      "framework": "solidjs",
+      "backend": null,
+      "port": 5103
+    },
+    {
+      "id": "ruby",
+      "directory": "templates/ruby",
+      "language": "ruby",
+      "runtime": "ruby",
+      "framework": "sinatra",
+      "backend": null,
+      "port": 5140
+    },
+    {
+      "id": "python",
+      "directory": "templates/python",
+      "language": "python",
+      "runtime": "python",
+      "framework": "flask",
+      "backend": null,
+      "port": 5150
+    },
+    {
+      "id": "go",
+      "directory": "templates/go",
+      "language": "go",
+      "runtime": "go",
+      "framework": "net/http",
+      "backend": null,
+      "port": 5160
+    }
+  ]
+}

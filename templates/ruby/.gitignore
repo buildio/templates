@@ -1,0 +1,9 @@
+.DS_Store
+.bundle/
+vendor/
+.env
+.env.*
+!.env.example
+coverage/
+tmp/
+*.log
