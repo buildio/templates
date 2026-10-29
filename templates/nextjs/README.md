@@ -1,5 +1,7 @@
 # Next.js task board
 
+[Live demo](https://ajc-nextjs-example-20261029-9d850ee5.onbld.com)
+
 ![Next.js task board with Build styling](docs/screenshot.webp)
 
 Next.js App Router with a client-side task board. Create, edit, complete, delete, filter, and reset tasks in browser memory; reloading restores sample data. This directory is a standalone app with its own dependencies, tests, and Dockerfile. No database is required.

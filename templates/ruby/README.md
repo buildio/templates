@@ -1,5 +1,7 @@
 # Ruby + Sinatra
 
+[Live demo](https://ajc-ruby-example-20261029-a82b865a.onbld.com)
+
 ![Ruby + Sinatra task board with Build styling](docs/screenshot.webp)
 
 A standalone JSON task API and plain JavaScript UI using Ruby 3.4, Sinatra, and Puma. Copy this directory anywhere; it owns its dependencies, assets, tests, and Dockerfile. No Node.js, frontend build, or database is required.

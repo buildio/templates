@@ -1,5 +1,7 @@
 # Python + Flask
 
+[Live demo](https://ajc-python-example-20261029-37bc76fd.onbld.com)
+
 ![Python + Flask task board with Build styling](docs/screenshot.webp)
 
 A standalone JSON task API and plain JavaScript UI using Python 3.14, Flask, and Gunicorn. Copy this directory anywhere; it owns its dependencies, assets, tests, and Dockerfile. No frontend build or database is required.

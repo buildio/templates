@@ -1,5 +1,7 @@
 # Solid + Vite
 
+[Live demo](https://ajc-solidjs-example-20261029-823f73e9.onbld.com)
+
 ![SolidJS task board with Build styling](docs/screenshot.webp)
 
 Solid 1.x signals and memos with Vite. Create, edit, complete, delete, filter, and reset tasks in browser memory; reloading restores sample data. This directory is a standalone app with its own dependencies, tests, and Dockerfile. No database is required.

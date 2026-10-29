@@ -1,5 +1,7 @@
 # Go task API
 
+[Live demo](https://ajc-go-example-20261029-17e602ef.onbld.com)
+
 ![Go task board with Build styling](docs/screenshot.webp)
 
 A standalone JSON task API and plain JavaScript UI using Go 1.27 and standard-library `net/http`. Assets are embedded in the compiled executable. Copy this directory anywhere; no frontend build, database, or third-party runtime module is required.
