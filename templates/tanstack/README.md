@@ -1,5 +1,7 @@
 # TanStack Start SPA
 
+[Live demo](https://ajc-tanstack-example-20261029-e4f34aec.onbld.com)
+
 ![TanStack Start task board with Build styling](docs/screenshot.webp)
 
 TanStack Start in SPA mode, with React, file-based routing, and an `/about` page. Create, edit, complete, delete, filter, and reset tasks in browser memory; reloading restores sample data. This directory is a standalone app with its own dependencies, tests, and Dockerfile. No database is required.
