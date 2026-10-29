@@ -1,0 +1,10 @@
+.DS_Store
+.git
+.bundle
+vendor
+.env
+.env.*
+!.env.example
+tmp
+coverage
+*.log

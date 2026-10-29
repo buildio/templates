@@ -1,0 +1,151 @@
+name: Verify standalone examples
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  build-skill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test deployment helpers
+        run: python3 -m unittest discover -s skills/build/tests -v
+  node-examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        application: [react, nextjs, tanstack, solidjs]
+    defaults:
+      run:
+        working-directory: /tmp/standalone-example
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Copy this application outside the repository
+        working-directory: ${{ github.workspace }}
+        run: |
+          rsync -a --exclude=.DS_Store --exclude=node_modules --exclude=dist --exclude=out --exclude=.next --exclude=.output --exclude=.tanstack "templates/${{ matrix.application }}/" "/tmp/standalone-example/"
+      - name: Install this application's dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Check this application's sources
+        run: npm run check
+      - name: Test this application
+        run: npm test
+      - name: Build this application
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test frontend in browser
+        run: npm run test:e2e
+  ruby-example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: ruby:3.4-bookworm
+    defaults:
+      run:
+        working-directory: /tmp/standalone-ruby-example
+    env:
+      BUNDLE_FROZEN: 'true'
+      BROWSER_PATH: /usr/bin/chromium
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chromium and copy tools
+        working-directory: ${{ github.workspace }}
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends chromium rsync
+      - name: Copy Ruby outside the repository
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p /tmp/standalone-ruby-example
+          rsync -a --exclude=.DS_Store --exclude=.git --exclude=.bundle --exclude=vendor --exclude=tmp "templates/ruby/" "/tmp/standalone-ruby-example/"
+      - name: Install Ruby dependencies
+        run: bundle install
+      - name: Check and test Ruby
+        run: bundle exec rake check test
+      - name: Test Ruby in browser
+        run: bundle exec rake test:browser
+  python-example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: python:3.14-bookworm
+    defaults:
+      run:
+        working-directory: /tmp/standalone-python-example
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      BROWSER_PATH: /usr/bin/chromium
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chromium and copy tools
+        working-directory: ${{ github.workspace }}
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends chromium rsync
+      - name: Copy Python outside the repository
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p /tmp/standalone-python-example
+          rsync -a --exclude=.DS_Store --exclude=.git --exclude=.venv --exclude=__pycache__ --exclude=.pytest_cache --exclude=tmp "templates/python/" "/tmp/standalone-python-example/"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pip check
+      - name: Check and test Python
+        run: |
+          python scripts/check.py
+          python -m unittest discover -s tests -p 'test_app.py'
+      - name: Test Python in browser
+        run: python -m unittest discover -s tests -p 'test_browser.py'
+  go-example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: golang:1.27-bookworm
+    defaults:
+      run:
+        working-directory: /tmp/standalone-go-example
+    env:
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+      CGO_ENABLED: '1'
+      BROWSER_PATH: /usr/bin/chromium
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chromium and copy tools
+        working-directory: ${{ github.workspace }}
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends chromium rsync
+      - name: Copy Go outside the repository
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p /tmp/standalone-go-example
+          rsync -a --exclude=.DS_Store --exclude=.git --exclude=bin --exclude=tmp "templates/go/" "/tmp/standalone-go-example/"
+      - name: Check and test Go
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go test -race -v -count=1 ./...
+          go build -o /tmp/example-go .
+      - name: Test Go in browser
+        working-directory: /tmp/standalone-go-example/tests/browser
+        run: |
+          go mod download
+          go mod verify
+          go test -v -count=1 ./...

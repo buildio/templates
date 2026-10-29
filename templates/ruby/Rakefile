@@ -1,0 +1,20 @@
+require "rake/testtask"
+
+Rake::TestTask.new(:test) do |task|
+  task.pattern = "test/app_test.rb"
+end
+
+desc "Check Ruby syntax"
+task :check do
+  files = ["app.rb", "config.ru", "Rakefile", *Dir["config/**/*.rb"], *Dir["test/**/*.rb"]]
+  files.each { |file| ruby "-c", file }
+end
+
+namespace :test do
+  desc "Run browser tests with Chrome or Chromium installed"
+  task :browser do
+    ruby "test/browser_test.rb"
+  end
+end
+
+task default: [:check, :test]
