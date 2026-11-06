@@ -45,4 +45,3 @@ class TaskStore
     JSON.parse(JSON.generate(value))
   end
 end
-
