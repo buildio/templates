@@ -9,7 +9,7 @@ import re
 import shutil
 import sys
 
-ALIASES = {'reactjs':'react','next':'nextjs','next.js':'nextjs','tanstack-start':'tanstack','solid':'solidjs','solid.js':'solidjs','sinatra':'ruby','flask':'python','golang':'go'}
+ALIASES = {'reactjs':'react','next':'nextjs','next.js':'nextjs','tanstack-start':'tanstack','solid':'solidjs','solid.js':'solidjs','sinatra':'ruby','flask':'python','golang':'go','spring':'java','spring-boot':'java','springboot':'java','ruby-on-rails':'rails','nodejs':'node','node.js':'node','static':'nginx','static-site':'nginx'}
 GENERATED = {'.git','node_modules','dist','out','.next','.output','.tanstack','coverage','test-results','playwright-report','.venv','venv','__pycache__','.pytest_cache','.mypy_cache','.ruff_cache','.bundle'}
 
 def find_repo(explicit: str | None = None) -> Path:
@@ -91,12 +91,25 @@ def stage(source: Path, destination: Path) -> None:
         raise ValueError('Refusing to overwrite an existing staging directory: ' + str(destination))
     if destination.is_relative_to(source) or source.is_relative_to(destination):
         raise ValueError('Source and staging directories must not contain one another.')
+    # Framework output is scoped to the app root; vendor assets and same-named
+    # source directories in arbitrary Dockerfile apps must survive staging.
+    generated_roots = set()
+    if (source / 'pom.xml').is_file():
+        generated_roots.add('target')
+    rails = (source / 'config' / 'application.rb').is_file() and (source / 'Gemfile').is_file()
+    if rails:
+        generated_roots.update({'tmp', 'log'})
+    def skip(directory: Path, name: str) -> bool:
+        relative = (directory / name).relative_to(source)
+        return (ignored(name) or
+                (len(relative.parts) == 1 and name in generated_roots) or
+                (rails and relative.parts == ('vendor', 'bundle')))
     links = []
     # Reject external links before copying: deployment source must be self-contained.
     for current, dirs, files in os.walk(source, followlinks=False):
-        dirs[:] = [name for name in dirs if not ignored(name)]
+        dirs[:] = [name for name in dirs if not skip(Path(current), name)]
         for name in [*dirs, *files]:
-            if ignored(name):
+            if skip(Path(current), name):
                 continue
             path = Path(current) / name
             if path.is_symlink():
@@ -104,7 +117,7 @@ def stage(source: Path, destination: Path) -> None:
                 if not target.is_relative_to(source):
                     raise ValueError('Template contains an external symlink: ' + str(path.relative_to(source)))
                 links.append((path.relative_to(source), target.relative_to(source), target.is_dir()))
-    shutil.copytree(source, destination, symlinks=True, ignore=lambda directory, names:[name for name in names if ignored(name)])
+    shutil.copytree(source, destination, symlinks=True, ignore=lambda directory, names:[name for name in names if skip(Path(directory), name)])
     for relative, target, is_directory in links:
         copied = destination / relative
         copied.unlink()

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Rails task API with a plain JavaScript frontend. Tasks survive page reloads and reset when the server restarts.">
+  <title>Ruby on Rails · Build examples</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Build examples home"><span class="brand-mark"><svg viewBox="8 8 84 84" aria-hidden="true"><polygon points="50,10 90,30 50,50 10,30" fill="#FFD500" stroke="#000" stroke-width="4" stroke-linejoin="round"/><polygon points="50,50 90,30 90,70 50,90" fill="#0AB7EF" stroke="#000" stroke-width="4" stroke-linejoin="round"/><polygon points="10,30 50,50 50,90 10,70" fill="#E21C24" stroke="#000" stroke-width="4" stroke-linejoin="round"/></svg></span><span>build.io<span class="brand-divider">/</span>examples</span></a>
+      <span class="eyebrow">A working example. Ready to make yours.</span>
+    </header>
+    <main id="main-content">
+      <div class="page-heading">
+        <div>
+          <p class="framework-label"><span class="framework-swatch" aria-hidden="true"></span>Rails + Puma · SERVER API</p>
+          <h1>Ruby on Rails</h1>
+          <p class="lede">A Rails task API with a plain JavaScript frontend. Tasks survive page reloads and reset when the server restarts.</p>
+        </div>
+        <aside class="runtime-card" aria-label="Example stack">
+          <div class="runtime-color"></div>
+          <div class="runtime-identity"><span class="runtime-symbol" aria-hidden="true">rb</span><div><strong>Ruby</strong><span>SERVER API</span></div></div>
+          <div class="runtime-caption">Server memory</div>
+        </aside>
+      </div>
+      <nav class="endpoint-nav" aria-label="API endpoints">
+        <span class="eyebrow">Explore the API</span>
+        <a href="/api/tasks">Tasks JSON</a>
+        <a href="/healthz">Liveness</a>
+        <a href="/readyz">Readiness</a>
+      </nav>
+      <section class="board-panel" aria-labelledby="tasks-heading">
+        <div class="panel-bar"><h2 id="tasks-heading">Tasks</h2><span class="panel-lines" aria-hidden="true"></span><span class="panel-code">Server memory</span></div>
+        <div class="board-body">
+          <form id="create-task">
+            <label for="new-task">New task</label>
+            <div class="create-fields">
+              <input id="new-task" name="title" type="text" maxlength="160" required autocomplete="off" placeholder="What would you like to build?">
+              <button type="submit">Add task</button>
+            </div>
+          </form>
+          <p id="status" role="status">Loading…</p>
+          <p id="error" role="alert"></p>
+          <p id="empty" hidden>No tasks yet. Add one above.</p>
+          <ul id="tasks" aria-label="Tasks" aria-busy="true"></ul>
+          <button id="reload" type="button">Reload tasks</button>
+        </div>
+        <div class="board-note"><p>One process. Shared tasks. Reloads keep your changes; server restarts restore the sample tasks.</p></div>
+      </section>
+      <noscript><p>JavaScript is needed for the task list. The JSON API links work directly.</p></noscript>
+    </main>
+    <footer class="site-footer"><p>Ruby on Rails · Build examples</p><p>Task API + plain JavaScript</p></footer>
+  </div>
+</body>
+</html>

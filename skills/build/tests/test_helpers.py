@@ -40,12 +40,24 @@ class StagingTests(unittest.TestCase):
             (source/'node_modules').mkdir();(source/'node_modules'/'package.json').write_text('{}')
             (source/'docs').mkdir();(source/'docs'/'screenshot.png').write_bytes(b'fixture')
             (source/'tests').mkdir();(source/'tests'/'api.py').write_text('test source')
+            for name in ['vendor/bundle', 'tmp', 'log', 'target']:
+                (source/name).mkdir(parents=True);(source/name/'generated').write_text('generated build output')
+            (source/'config').mkdir();(source/'config'/'application.rb').write_text('Rails application')
+            (source/'Gemfile').write_text('gem rails')
+            (source/'vendor'/'assets').mkdir();(source/'vendor'/'assets'/'keep.js').write_text('source asset')
+            (source/'pom.xml').write_text('<project/>')
+            (source/'Gemfile.lock').write_text('locked dependencies')
             target = Path(temp)/'copy';prepare.stage(source,target)
             self.assertFalse((target/'.env').exists())
             self.assertFalse((target/'node_modules').exists())
             self.assertTrue((target/'.env.example').is_file())
             self.assertTrue((target/'tests'/'api.py').is_file())
             self.assertEqual((target/'docs'/'screenshot.png').read_bytes(),b'fixture')
+            for name in ['vendor/bundle', 'tmp', 'log', 'target']:
+                self.assertFalse((target/name).exists())
+            self.assertEqual((target/'vendor'/'assets'/'keep.js').read_text(), 'source asset')
+            self.assertEqual((target/'pom.xml').read_text(), '<project/>')
+            self.assertEqual((target/'Gemfile.lock').read_text(), 'locked dependencies')
 
     def test_stage_refuses_existing_or_nested_destination(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small, self-contained landing page served by Nginx. Start with static HTML and CSS, then make it yours.">
+  <title>Nginx static site · Build examples</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <header class="header">
+      <a class="brand" href="/" aria-label="Build examples home"><svg viewBox="8 8 84 84" aria-hidden="true"><polygon points="50,10 90,30 50,50 10,30" fill="#FFD500" stroke="#000" stroke-width="4" stroke-linejoin="round"/><polygon points="50,50 90,30 90,70 50,90" fill="#0AB7EF" stroke="#000" stroke-width="4" stroke-linejoin="round"/><polygon points="10,30 50,50 50,90 10,70" fill="#E21C24" stroke="#000" stroke-width="4" stroke-linejoin="round"/></svg><span>build.io / examples</span></a>
+      <nav aria-label="Page sections"><a href="#start">Get started</a><a href="#questions">Questions</a></nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="title">
+        <span class="label">NGINX · STATIC SITE</span>
+        <h1 id="title">A small page.<br>A good place to start.</h1>
+        <p class="lede">Your next idea can start with a landing page. Put your words, links, and images here, and share something useful.</p>
+        <a class="button" href="#start">Make it yours</a>
+      </section>
+      <section class="window" id="start" aria-labelledby="start-title">
+        <div class="bar"><h2 id="start-title">Three small steps</h2><span class="lines" aria-hidden="true"></span></div>
+        <div class="grid">
+          <article><span class="step">01 / WRITE</span><h3>Tell your story</h3><p>Replace the heading and introduction with a clear explanation of what you are making and who it helps.</p></article>
+          <article><span class="step">02 / PERSONALIZE</span><h3>Make it familiar</h3><p>Add your own colors and images. Keep the message clear and the next step easy to find.</p></article>
+          <article><span class="step">03 / SHARE</span><h3>Put it out there</h3><p>Publish your changes, share the link, and learn from the people who visit.</p></article>
+        </div>
+      </section>
+      <section class="window" id="questions" aria-labelledby="questions-title">
+        <div class="bar"><h2 id="questions-title">A few useful answers</h2><span class="lines" aria-hidden="true"></span></div>
+        <div class="content">
+          <details><summary>What can I use this page for?</summary><p>A project introduction, an event announcement, a personal homepage, or a simple place to share a few links.</p></details>
+          <details><summary>Will this work on a phone?</summary><p>Yes. The page adapts to smaller screens, and its links and sections work with a keyboard or touch.</p></details>
+          <details><summary>Where do I change the content?</summary><p>Edit <code>public/index.html</code> for the words and links, and <code>public/style.css</code> for the appearance. The README explains how to preview and publish your changes.</p></details>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><p>Nginx static site · Build examples</p><p>Start small. Make something useful.</p></footer>
+  </div>
+</body>
+</html>
