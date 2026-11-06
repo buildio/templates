@@ -2,7 +2,7 @@
 
 ## HTTP and platform state
 
-Use `verify.py URL --output evidence/http.json` for the task-board templates. It sends HTML-compatible Accept headers, expects `/`, `/healthz`, and `/readyz` to pass, and a missing asset to return 404. Backend APIs additionally use `--tasks` to check the task listing's structure without saving task contents. For custom apps, override with repeated `--check /path=STATUS` options matching that app's contract. The helper is read-only and does not establish browser functionality.
+Use `verify.py URL --output evidence/http.json` for the task-board templates and the Nginx static site. It sends HTML-compatible Accept headers, expects `/`, `/healthz`, and `/readyz` to pass, and a missing asset to return 404. Backend APIs additionally use `--tasks` to check the task listing's structure without saving task contents. For custom apps, override with repeated `--check /path=STATUS` options matching that app's contract. The helper is read-only and does not establish browser functionality.
 
 Python's CA bundle can differ from the OS bundle. The HTTP helper can retry through system curl with TLS verification retained. Distinguish a local client trust-store problem from a verified provider certificate or application failure. Do not use insecure flags to produce a successful result.
 
@@ -14,7 +14,7 @@ Correlate the pushed commit with its build. Check current release and domain sta
 
 Use the available browser tool or the app's installed test harness. If installation is needed, use a temporary/isolated environment, not a new runtime dependency in the app. Do not substitute generated mockups for screenshots of a rendered app.
 
-For Ruby/Python/Go, their documented browser commands accept `BASE_URL` and use installed Chrome/Chromium via `BROWSER_PATH` where needed. For the JavaScript templates, current Playwright configs start a localhost server; make a temporary config that uses the deployed URL and disables `webServer` rather than editing the committed config. Keep dependency resolution working by using the staged app's installed Playwright.
+For Ruby/Python/Go, their documented browser commands accept `BASE_URL` and use installed Chrome/Chromium via `BROWSER_PATH` where needed. The Node backend accepts `BASE_URL` in its Playwright config. Nginx uses its Python browser checks with `BASE_URL`; verify the landing page, assets, navigation and responsive layout without task CRUD. For the four JavaScript frontend templates, Playwright configs start a localhost server; make a temporary config that uses the deployed URL and disables `webServer` rather than editing the committed config. Keep dependency resolution working by using the staged app's installed Playwright.
 
 Verify:
 

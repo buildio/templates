@@ -15,17 +15,24 @@ All four restore fixtures on reload. Use the selected README's Node/npm version 
 
 TanStack's static fallback requires an HTML navigation request: `Accept: */*` alone can return 404. Send `Accept: text/html` for page probes. Missing JS/CSS must remain 404.
 
-## Non-JavaScript backends
+## Backend APIs
 
 | ID | Aliases | Runtime / native tools | Storage |
 | --- | --- | --- | --- |
 | `ruby` | `sinatra` | Ruby, Sinatra/Puma, Bundler/Rake; Ferrum browser tests | One process's memory |
 | `python` | `flask` | Python, Flask/Gunicorn, pinned pip requirements; unittest/Playwright Python | One worker's memory |
 | `go` | `golang` | Go standard-library HTTP server; native vet/test/race/build; separate chromedp browser module | One process's memory |
+| `rails` | `ruby-on-rails` | Ruby on Rails/Puma, Bundler/Rake | One process's memory |
+| `java` | `spring`, `spring-boot`, `springboot` | Java, Spring Boot, Maven | One JVM's memory |
+| `node` | `nodejs`, `node.js` | Node standard-library HTTP server; npm scripts, native tests, Playwright | One process's memory |
 
-These use plain JavaScript UIs without a frontend build. Do not add Node.js/npm requirements to their native workflows. Reload retains changes; process restart/redeployment restores fixtures; replicas have independent lists. Keep one instance/worker. Follow README environment export instructions: `.env` is not auto-loaded. Set the deployed `PUBLIC_ORIGIN` to its exact HTTPS origin.
+These use plain JavaScript UIs without a frontend build. Only the Node template requires Node.js/npm; preserve the other backends' native workflows. Reload retains changes; process restart/redeployment restores fixtures; replicas have independent lists. Keep one instance/worker. Follow each README's environment instructions. Node's npm start/dev commands load `.env` explicitly; the other backends require exported variables. Set the deployed `PUBLIC_ORIGIN` to its exact HTTPS origin.
 
 Ruby uses the locked bundle. Python uses its virtual environment and fully pinned requirements, with `--no-deps` plus `pip check`; Gunicorn needs Linux/macOS or Docker/WSL. Go embeds the allowed UI assets into its binary and has no third-party runtime modules. Its race detector requires a supported platform/C compiler; browser dependencies belong to `tests/browser`, not the runtime module. Their native browser tests accept `BASE_URL` and can target the deployed app while cleaning only their own task records.
+
+## Static site
+
+`nginx` (aliases `static`, `static-site`) serves a plain HTML/CSS landing page with Nginx. It has no task API, JavaScript build, or database. Use the app's Docker checks and browser tests; verify `/`, `/healthz`, `/readyz`, referenced assets and links, unknown-route 404s, and desktop/mobile layout. Nginx honors injected `PORT` through its configuration template. Its README owns the exact commands. Do not run task CRUD checks against this template.
 
 ## Source, screenshots, and customization
 

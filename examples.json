@@ -63,6 +63,42 @@
       "framework": "net/http",
       "backend": null,
       "port": 5160
+    },
+    {
+      "id": "rails",
+      "directory": "templates/rails",
+      "language": "ruby",
+      "runtime": "ruby",
+      "framework": "rails",
+      "backend": null,
+      "port": 5141
+    },
+    {
+      "id": "java",
+      "directory": "templates/java",
+      "language": "java",
+      "runtime": "jvm",
+      "framework": "spring-boot",
+      "backend": null,
+      "port": 5170
+    },
+    {
+      "id": "node",
+      "directory": "templates/node",
+      "language": "javascript",
+      "runtime": "nodejs",
+      "framework": "node:http",
+      "backend": null,
+      "port": 5180
+    },
+    {
+      "id": "nginx",
+      "directory": "templates/nginx",
+      "language": "html",
+      "runtime": "nginx",
+      "framework": "static",
+      "backend": null,
+      "port": 5190
     }
   ]
 }

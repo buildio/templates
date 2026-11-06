@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        application: [react, nextjs, tanstack, solidjs]
+        application: [react, nextjs, tanstack, solidjs, node]
     defaults:
       run:
         working-directory: /tmp/standalone-example
@@ -51,7 +51,7 @@ jobs:
         run: npm run build
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Test frontend in browser
+      - name: Test application in browser
         run: npm run test:e2e
   ruby-example:
     runs-on: ubuntu-latest
@@ -149,3 +149,92 @@ jobs:
           go mod download
           go mod verify
           go test -v -count=1 ./...
+
+  rails-example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: ruby:3.4-bookworm
+    defaults:
+      run:
+        working-directory: /tmp/standalone-rails-example
+    env:
+      BUNDLE_FROZEN: 'true'
+      BROWSER_PATH: /usr/bin/chromium
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chromium and build tools
+        working-directory: ${{ github.workspace }}
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends chromium rsync build-essential libyaml-dev
+      - name: Copy Rails outside the repository
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p /tmp/standalone-rails-example
+          rsync -a --exclude=.DS_Store --exclude=.git --exclude=.bundle --exclude=vendor --exclude=tmp --exclude=log "templates/rails/" "/tmp/standalone-rails-example/"
+      - name: Install Rails dependencies
+        run: bundle install
+      - name: Check and test Rails
+        run: bundle exec rake check test
+      - name: Test Rails in browser
+        run: bundle exec rake test:browser
+
+  java-example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: /tmp/standalone-java-example
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Copy Java outside the repository
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p /tmp/standalone-java-example
+          rsync -a --exclude=.DS_Store --exclude=.git --exclude=target --exclude=.venv --exclude=__pycache__ "templates/java/" "/tmp/standalone-java-example/"
+      - name: Test and package Java
+        run: mvn -B -ntp verify
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install --no-deps -r requirements-browser.txt
+          python -m pip check
+          python -m playwright install --with-deps chromium
+      - name: Test Java in browser
+        run: python -m unittest discover -s tests -p test_browser.py
+
+  nginx-example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: /tmp/standalone-nginx-example
+    env:
+      IMAGE: example-nginx
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Copy Nginx outside the repository
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p /tmp/standalone-nginx-example
+          rsync -a --exclude=.DS_Store --exclude=.git --exclude=.venv --exclude=__pycache__ "templates/nginx/" "/tmp/standalone-nginx-example/"
+      - name: Build Nginx production image
+        run: docker build -t example-nginx .
+      - name: Test Nginx configuration and HTTP behavior
+        run: python -m unittest discover -s tests -p test_http.py -v
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install --no-deps -r requirements-browser.txt
+          python -m pip check
+          python -m playwright install --with-deps chromium
+      - name: Test landing page in browser
+        run: python -m unittest discover -s tests -p test_browser.py -v

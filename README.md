@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme-banner.svg" width="1200" alt="Build examples: seven independent templates across JavaScript frontends and non-JavaScript backends.">
+  <img src="assets/readme-banner.svg" width="1200" alt="Build examples: eleven independent templates across frontend apps, backend APIs, and static sites.">
 </p>
 
 # Build examples
@@ -27,13 +27,22 @@ For automated deployment, use the [Build skill](skills/build/SKILL.md): `$build 
 | [tanstack](templates/tanstack/README.md) | TanStack Start |
 | [solidjs](templates/solidjs/README.md) | SolidJS + Vite |
 
-### Backend: non-JavaScript
+### Static site
+
+| Directory and guide | Stack |
+| --- | --- |
+| [nginx](templates/nginx/README.md) | Static HTML + CSS served by Nginx |
+
+### Backend APIs
 
 | Directory and guide | Stack |
 | --- | --- |
 | [ruby](templates/ruby/README.md) | Ruby + Sinatra + Puma |
 | [python](templates/python/README.md) | Python + Flask + Gunicorn |
 | [go](templates/go/README.md) | Go standard library HTTP server |
+| [rails](templates/rails/README.md) | Ruby on Rails + Puma |
+| [java](templates/java/README.md) | Java + Spring Boot |
+| [node](templates/node/README.md) | Node.js standard library HTTP server |
 
 ## Repository navigation
 

@@ -17,3 +17,10 @@ test-results/
 deployments
 __pycache__/
 *.pyc
+
+# Rails and Maven build output
+.bundle/
+vendor/bundle/
+templates/rails/tmp/
+templates/rails/log/
+templates/java/target/
