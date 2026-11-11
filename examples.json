@@ -38,6 +38,42 @@
       "port": 5103
     },
     {
+      "id": "vue",
+      "directory": "templates/vue",
+      "language": "typescript",
+      "runtime": "nodejs",
+      "framework": "vue",
+      "backend": null,
+      "port": 5104
+    },
+    {
+      "id": "nuxt",
+      "directory": "templates/nuxt",
+      "language": "typescript",
+      "runtime": "nodejs",
+      "framework": "nuxt",
+      "backend": null,
+      "port": 5105
+    },
+    {
+      "id": "svelte",
+      "directory": "templates/svelte",
+      "language": "typescript",
+      "runtime": "nodejs",
+      "framework": "svelte",
+      "backend": null,
+      "port": 5106
+    },
+    {
+      "id": "sveltekit",
+      "directory": "templates/sveltekit",
+      "language": "typescript",
+      "runtime": "nodejs",
+      "framework": "sveltekit",
+      "backend": null,
+      "port": 5107
+    },
+    {
       "id": "ruby",
       "directory": "templates/ruby",
       "language": "ruby",

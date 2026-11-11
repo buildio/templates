@@ -1,0 +1,42 @@
+:root { --framework: #00dc82; --framework-soft: #e3fff2; }
+.nuxt-example { width: min(1040px, calc(100% - 64px)); margin: 0 auto; }
+.nuxt-example .app-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding: 3rem 0 2rem; }
+.nuxt-example .app-header > div { min-width: 0; }
+.nuxt-example .app-header p:last-child { margin-bottom: 0; max-width: 660px; font-size: 1.125rem; }
+.nuxt-example .app-header > .badge { flex-shrink: 0; margin-bottom: .25rem; }
+.nuxt-example .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.nuxt-example .stat { display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem; border: 1px solid #000; border-radius: 3px; background: #fafafa; box-shadow: inset 1px 1px 0 #fff; }
+.nuxt-example .stat strong { font: 800 2rem/1 var(--f-sans); }
+.nuxt-example .stat span { font: .75rem var(--f-mono); color: #666; }
+.nuxt-example .panel { background: #fff; border: 1px solid #000; border-radius: 6px; margin-bottom: 1.5rem; box-shadow: 0 2px 4px #0000001a; overflow: hidden; }
+.nuxt-example .window-bar { display: flex; align-items: center; gap: 1rem; padding: .75rem 1.5rem; border-bottom: 1px solid #000; background: #fafafa; box-shadow: inset 1px 1px 0 #fff; }
+.nuxt-example .window-bar h2 { font-size: 1rem; margin: 0; }
+.nuxt-example .window-lines { flex: 1; height: .75rem; background: repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 3px); opacity: .25; }
+.nuxt-example .panel-body { padding: 1.5rem; }
+.nuxt-example label { display: grid; gap: .5rem; font-size: .875rem; font-weight: 800; }
+.nuxt-example .task-form { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; }
+.nuxt-example .task-form > label { flex: 1 1 15rem; }
+.nuxt-example .task-form > button { min-height: 43px; }
+.nuxt-example .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.nuxt-example .filters, .nuxt-example .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.nuxt-example .filters .button-secondary { background: #fafafa; color: #000; }
+.nuxt-example .filters .button-secondary:hover { background: #f0f0f0; }
+.nuxt-example .filters .button-secondary[aria-pressed='true'] { background: #ffd500; }
+.nuxt-example .task-list, .nuxt-example .checklist { padding: 0; margin: 0; list-style: none; }
+.nuxt-example .task-card { padding: 1.25rem 0; border-top: 1px solid #000; }
+.nuxt-example .task-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.nuxt-example .task-check { display: flex; align-items: center; gap: .75rem; font-weight: 400; font-size: 1rem; min-width: 0; }
+.nuxt-example .task-check span { overflow-wrap: anywhere; }
+.nuxt-example .task-check input { margin: 0; }
+.nuxt-example .actions { flex-shrink: 0; }
+.nuxt-example .actions button { font-size: .875rem; padding: .375rem .75rem; min-height: 36px; }
+.nuxt-example .task-completed { text-decoration: line-through; color: #666; }
+.nuxt-example .task-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 .5rem 2rem; }
+.nuxt-example .checklist { margin: .75rem 0 0 2rem; }
+.nuxt-example .checklist label { display: flex; gap: .5rem; align-items: center; font-weight: 400; font-size: .875rem; }
+.nuxt-example .edit-form { display: grid; gap: .75rem; }
+.nuxt-example .error { padding: 1rem; border: 1px solid #000; border-left: 4px solid #e21c24; background: #fff; color: #b3161d; border-radius: 3px; }
+.nuxt-example .empty-state { padding: 2rem 1rem; color: #666; text-align: center; }
+.nuxt-example .footer-note { font-size: .875rem; border: 1px solid #000; border-radius: 3px; background: #fafafa; padding: 1rem; }
+@media(max-width: 700px) { .nuxt-example .app-header { flex-direction: column; align-items: flex-start; gap: 1.25rem; } }
+@media(max-width: 600px) { .nuxt-example .actions button { min-height: 44px; } .nuxt-example { width: calc(100% - 32px); } .nuxt-example .app-header { padding: 2rem 0 1.5rem; } .nuxt-example .app-header p:last-child { font-size: 1rem; } .nuxt-example .framework-label { margin-bottom: 1rem; } .nuxt-example .stats { gap: .5rem; } .nuxt-example .stat { padding: .75rem; } .nuxt-example .stat strong { font-size: 1.6rem; } .nuxt-example .stat span { font-size: .7rem; } .nuxt-example .panel-body { padding: 1rem; } .nuxt-example .window-bar { padding: .75rem 1rem; } .nuxt-example .task-form > button { flex: 1 1 100%; } .nuxt-example .task-row { flex-wrap: wrap; gap: .75rem; } .nuxt-example .task-check { flex: 1 1 100%; } .nuxt-example .actions { margin-left: 2rem; } .nuxt-example .edit-form .actions { margin-left: 0; } }

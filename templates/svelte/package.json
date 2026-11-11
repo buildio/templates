@@ -1,0 +1,30 @@
+{
+  "name": "svelte",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12 <25"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --run dev:vite",
+    "dev:vite": "vite --host 0.0.0.0 --port 5106",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env scripts/static-server.mjs --root dist --fallback index.html",
+    "check": "svelte-check --tsconfig ./tsconfig.json && tsc --noEmit",
+    "test": "node --import tsx --test test/unit/*.test.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "svelte": "5.57.3"
+  },
+  "devDependencies": {
+    "vite": "8.3.8",
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "svelte-check": "4.7.8",
+    "@types/node": "24.19.2",
+    "typescript": "5.9.3",
+    "tsx": "4.23.15",
+    "@playwright/test": "1.65.0"
+  }
+}

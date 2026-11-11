@@ -9,8 +9,8 @@ import re
 import shutil
 import sys
 
-ALIASES = {'reactjs':'react','next':'nextjs','next.js':'nextjs','tanstack-start':'tanstack','solid':'solidjs','solid.js':'solidjs','sinatra':'ruby','flask':'python','golang':'go','spring':'java','spring-boot':'java','springboot':'java','ruby-on-rails':'rails','nodejs':'node','node.js':'node','static':'nginx','static-site':'nginx'}
-GENERATED = {'.git','node_modules','dist','out','.next','.output','.tanstack','coverage','test-results','playwright-report','.venv','venv','__pycache__','.pytest_cache','.mypy_cache','.ruff_cache','.bundle'}
+ALIASES = {'reactjs':'react','next':'nextjs','next.js':'nextjs','tanstack-start':'tanstack','solid':'solidjs','solid.js':'solidjs','vuejs':'vue','vue.js':'vue','nuxtjs':'nuxt','nuxt.js':'nuxt','sveltejs':'svelte','svelte.js':'svelte','svelte-kit':'sveltekit','sinatra':'ruby','flask':'python','golang':'go','spring':'java','spring-boot':'java','springboot':'java','ruby-on-rails':'rails','nodejs':'node','node.js':'node','static':'nginx','static-site':'nginx'}
+GENERATED = {'.git','node_modules','dist','out','.next','.nuxt','.svelte-kit','.output','.tanstack','coverage','test-results','playwright-report','.venv','venv','__pycache__','.pytest_cache','.mypy_cache','.ruff_cache','.bundle'}
 
 def find_repo(explicit: str | None = None) -> Path:
     configured = explicit or os.environ.get('BUILD_EXAMPLES_REPO')
@@ -94,6 +94,14 @@ def stage(source: Path, destination: Path) -> None:
     # Framework output is scoped to the app root; vendor assets and same-named
     # source directories in arbitrary Dockerfile apps must survive staging.
     generated_roots = set()
+    package_file = source / 'package.json'
+    if package_file.is_file():
+        try:
+            package = json.loads(package_file.read_text())
+        except json.JSONDecodeError:
+            package = {}
+        if any('@sveltejs/kit' in (package.get(key) or {}) for key in ['dependencies', 'devDependencies']):
+            generated_roots.add('build')
     if (source / 'pom.xml').is_file():
         generated_roots.add('target')
     rails = (source / 'config' / 'application.rb').is_file() and (source / 'Gemfile').is_file()

@@ -1,0 +1,29 @@
+{
+  "name": "nuxt",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.15 <25" },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --run dev:nuxt",
+    "dev:nuxt": "nuxt dev --host 0.0.0.0 --port 5105",
+    "postinstall": "nuxt prepare",
+    "check": "nuxt typecheck",
+    "test": "node --import tsx --test test/unit/*.test.ts",
+    "build": "nuxt generate",
+    "start": "node --env-file-if-exists=.env scripts/static-server.mjs --root .output/public --no-fallback",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "nuxt": "4.6.4",
+    "vue": "3.5.45",
+    "vue-router": "5.5.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "24.10.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vue-tsc": "3.3.14"
+  }
+}

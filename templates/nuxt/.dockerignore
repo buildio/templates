@@ -1,0 +1,11 @@
+node_modules
+.env
+.env.*
+.git
+.nuxt
+.output
+playwright-report
+test-results
+docs
+.DS_Store
+dist

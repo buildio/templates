@@ -20,7 +20,7 @@ Verify:
 
 - Page and referenced assets load without page errors; missing assets remain 404.
 - Create a unique task, edit it, mark it complete, and check the selected persistence behavior. Backend data survives reload; browser-memory data resets. Delete only your backend test task, including in failure cleanup.
-- Next.js keeps unknown routes 404. TanStack serves direct `/about` and its return link correctly.
+- Next.js, Nuxt and SvelteKit keep unknown routes 404. TanStack, Nuxt and SvelteKit serve direct `/about` and their return links correctly.
 - Desktop and mobile layouts have readable task controls and no horizontal overflow. Capture screenshots when useful for the report.
 
 Do not claim browser success if only HTTP probes ran. If browser setup is unavailable, state the missing coverage and continue diagnosing any other failures independently.

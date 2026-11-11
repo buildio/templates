@@ -1,0 +1,42 @@
+:root { --framework: #42b883; --framework-soft: #e8f6ef; }
+.vue-example { width: min(1040px, calc(100% - 64px)); margin: 0 auto; }
+.vue-example .app-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding: 3rem 0 2rem; }
+.vue-example .app-header > div { min-width: 0; }
+.vue-example .app-header p:last-child { margin-bottom: 0; max-width: 660px; font-size: 1.125rem; }
+.vue-example .app-header > .badge { flex-shrink: 0; margin-bottom: .25rem; }
+.vue-example .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.vue-example .stat { display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem; border: 1px solid #000; border-radius: 3px; background: #fafafa; box-shadow: inset 1px 1px 0 #fff; }
+.vue-example .stat strong { font: 800 2rem/1 var(--f-sans); }
+.vue-example .stat span { font: .75rem var(--f-mono); color: #666; }
+.vue-example .panel { background: #fff; border: 1px solid #000; border-radius: 6px; margin-bottom: 1.5rem; box-shadow: 0 2px 4px #0000001a; overflow: hidden; }
+.vue-example .window-bar { display: flex; align-items: center; gap: 1rem; padding: .75rem 1.5rem; border-bottom: 1px solid #000; background: #fafafa; box-shadow: inset 1px 1px 0 #fff; }
+.vue-example .window-bar h2 { font-size: 1rem; margin: 0; }
+.vue-example .window-lines { flex: 1; height: .75rem; background: repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 3px); opacity: .25; }
+.vue-example .panel-body { padding: 1.5rem; }
+.vue-example label { display: grid; gap: .5rem; font-size: .875rem; font-weight: 800; }
+.vue-example .task-form { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; }
+.vue-example .task-form > label { flex: 1 1 15rem; }
+.vue-example .task-form > button { min-height: 43px; }
+.vue-example .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.vue-example .filters, .vue-example .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.vue-example .filters .button-secondary { background: #fafafa; color: #000; }
+.vue-example .filters .button-secondary:hover { background: #f0f0f0; }
+.vue-example .filters .button-secondary[aria-pressed='true'] { background: #ffd500; }
+.vue-example .task-list, .vue-example .checklist { padding: 0; margin: 0; list-style: none; }
+.vue-example .task-card { padding: 1.25rem 0; border-top: 1px solid #000; }
+.vue-example .task-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.vue-example .task-check { display: flex; align-items: center; gap: .75rem; font-weight: 400; font-size: 1rem; min-width: 0; }
+.vue-example .task-check span { overflow-wrap: anywhere; }
+.vue-example .task-check input { margin: 0; }
+.vue-example .actions { flex-shrink: 0; }
+.vue-example .actions button { font-size: .875rem; padding: .375rem .75rem; min-height: 36px; }
+.vue-example .task-completed { text-decoration: line-through; color: #666; }
+.vue-example .task-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 .5rem 2rem; }
+.vue-example .checklist { margin: .75rem 0 0 2rem; }
+.vue-example .checklist label { display: flex; gap: .5rem; align-items: center; font-weight: 400; font-size: .875rem; }
+.vue-example .edit-form { display: grid; gap: .75rem; }
+.vue-example .error { padding: 1rem; border: 1px solid #000; border-left: 4px solid #e21c24; background: #fff; color: #b3161d; border-radius: 3px; }
+.vue-example .empty-state { padding: 2rem 1rem; color: #666; text-align: center; }
+.vue-example .footer-note { font-size: .875rem; border: 1px solid #000; border-radius: 3px; background: #fafafa; padding: 1rem; }
+@media(max-width: 700px) { .vue-example .app-header { flex-direction: column; align-items: flex-start; gap: 1.25rem; } }
+@media(max-width: 600px) { .vue-example .actions button { min-height: 44px; } .vue-example { width: calc(100% - 32px); } .vue-example .app-header { padding: 2rem 0 1.5rem; } .vue-example .app-header p:last-child { font-size: 1rem; } .vue-example .framework-label { margin-bottom: 1rem; } .vue-example .stats { gap: .5rem; } .vue-example .stat { padding: .75rem; } .vue-example .stat strong { font-size: 1.6rem; } .vue-example .stat span { font-size: .7rem; } .vue-example .panel-body { padding: 1rem; } .vue-example .window-bar { padding: .75rem 1rem; } .vue-example .task-form > button { flex: 1 1 100%; } .vue-example .task-row { flex-wrap: wrap; gap: .75rem; } .vue-example .task-check { flex: 1 1 100%; } .vue-example .actions { margin-left: 2rem; } .vue-example .edit-form .actions { margin-left: 0; } }

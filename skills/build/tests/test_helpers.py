@@ -38,6 +38,7 @@ class StagingTests(unittest.TestCase):
             (source/'.env').write_text('TOKEN=test-secret')
             (source/'.env.example').write_text('PORT=3000')
             (source/'node_modules').mkdir();(source/'node_modules'/'package.json').write_text('{}')
+            (source/'.nuxt').mkdir();(source/'.nuxt'/'tsconfig.json').write_text('{}')
             (source/'docs').mkdir();(source/'docs'/'screenshot.png').write_bytes(b'fixture')
             (source/'tests').mkdir();(source/'tests'/'api.py').write_text('test source')
             for name in ['vendor/bundle', 'tmp', 'log', 'target']:
@@ -50,6 +51,7 @@ class StagingTests(unittest.TestCase):
             target = Path(temp)/'copy';prepare.stage(source,target)
             self.assertFalse((target/'.env').exists())
             self.assertFalse((target/'node_modules').exists())
+            self.assertFalse((target/'.nuxt').exists())
             self.assertTrue((target/'.env.example').is_file())
             self.assertTrue((target/'tests'/'api.py').is_file())
             self.assertEqual((target/'docs'/'screenshot.png').read_bytes(),b'fixture')
@@ -58,6 +60,19 @@ class StagingTests(unittest.TestCase):
             self.assertEqual((target/'vendor'/'assets'/'keep.js').read_text(), 'source asset')
             self.assertEqual((target/'pom.xml').read_text(), '<project/>')
             self.assertEqual((target/'Gemfile.lock').read_text(), 'locked dependencies')
+
+    def test_kit_generated_output_is_scoped_to_framework_apps(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source=Path(temp)/'source';source.mkdir()
+            (source/'build').mkdir();(source/'build'/'source.txt').write_text('keep outside Kit')
+            (source/'.svelte-kit').mkdir();(source/'.svelte-kit'/'generated.json').write_text('{}')
+            custom=Path(temp)/'custom';prepare.stage(source,custom)
+            self.assertEqual((custom/'build'/'source.txt').read_text(),'keep outside Kit')
+            self.assertFalse((custom/'.svelte-kit').exists())
+            (source/'package.json').write_text(json.dumps({'devDependencies':{'@sveltejs/kit':'3.2.0'}}))
+            kit=Path(temp)/'kit';prepare.stage(source,kit)
+            self.assertFalse((kit/'build').exists())
+            self.assertTrue((kit/'package.json').is_file())
 
     def test_stage_refuses_existing_or_nested_destination(self):
         with tempfile.TemporaryDirectory() as temp:
