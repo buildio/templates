@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme-banner.svg" width="1200" alt="Build examples: eleven independent templates across frontend apps, backend APIs, and static sites.">
+  <img src="assets/readme-banner.svg" width="1200" alt="Build examples: fifteen independent templates across frontend apps, backend APIs, and static sites.">
 </p>
 
 # Build examples
@@ -26,6 +26,10 @@ For automated deployment, use the [Build skill](skills/build/SKILL.md): `$build 
 | [nextjs](templates/nextjs/README.md) | Next.js |
 | [tanstack](templates/tanstack/README.md) | TanStack Start |
 | [solidjs](templates/solidjs/README.md) | SolidJS + Vite |
+| [vue](templates/vue/README.md) | Vue + Vite |
+| [nuxt](templates/nuxt/README.md) | Nuxt |
+| [svelte](templates/svelte/README.md) | Svelte + Vite |
+| [sveltekit](templates/sveltekit/README.md) | SvelteKit |
 
 ### Static site
 

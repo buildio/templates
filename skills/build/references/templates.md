@@ -10,8 +10,12 @@ Resolve IDs from the repository's current `examples.json`, not a frozen copy of 
 | `nextjs` | `next`, `next.js` | App Router static export; `out/`, unknown routes stay 404 | Browser memory |
 | `tanstack` | `tanstack-start` | TanStack Start SPA; `.output/public/`, HTML navigation fallback, `/about` route | Browser memory |
 | `solidjs` | `solid`, `solid.js` | Solid 1.x + Vite; `dist/`, signals/memos | Browser memory |
+| `vue` | `vuejs`, `vue.js` | Vue + Vite; `dist/`, HTML navigation fallback | Browser memory |
+| `nuxt` | `nuxtjs`, `nuxt.js` | Nuxt static generation; `.output/public/`, direct `/about`, unknown routes stay 404 | Browser memory |
+| `svelte` | `sveltejs`, `svelte.js` | Svelte + Vite; `dist/`, HTML navigation fallback | Browser memory |
+| `sveltekit` | `svelte-kit` | SvelteKit static adapter; `build/`, direct `/about`, unknown routes stay 404 | Browser memory |
 
-All four restore fixtures on reload. Use the selected README's Node/npm version and app-local lockfile. The usual sequence is `npm ci`, `npm run check`, `npm test`, `npm run build`, then the supplied Playwright tests. Production uses an app-local static Node server, including Next.js; do not switch these templates to SSR/buildpack assumptions.
+All eight restore fixtures on reload. Use the selected README's Node/npm version and app-local lockfile. The usual sequence is `npm ci`, `npm run check`, `npm test`, `npm run build`, then the supplied Playwright tests. Production uses an app-local static Node server, including Next.js, Nuxt and SvelteKit; do not switch these templates to SSR/buildpack assumptions.
 
 TanStack's static fallback requires an HTML navigation request: `Accept: */*` alone can return 404. Send `Accept: text/html` for page probes. Missing JS/CSS must remain 404.
 

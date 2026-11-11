@@ -30,6 +30,6 @@
 <text x="176" y="152" font-size="48" font-weight="800" letter-spacing="-1">Pick a stack. Build something.</text>
 <text x="176" y="190" font-size="20" fill="#666">Independent source, tests, and Dockerfiles. Pick a stack and start building.</text>
 <g font-size="18" font-weight="700">
-<rect x="64" y="235" width="524" height="55" rx="3" fill="#0AB7EF" stroke="#000"/><text x="88" y="270">05 / Frontend templates</text>
+<rect x="64" y="235" width="524" height="55" rx="3" fill="#0AB7EF" stroke="#000"/><text x="88" y="270">09 / Frontend templates</text>
 <rect x="612" y="235" width="524" height="55" rx="3" fill="#FFD500" stroke="#000"/><text x="636" y="270">06 / Server APIs</text>
 </g></g></svg>

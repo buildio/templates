@@ -5,6 +5,9 @@ bun.lockb
 .env.*
 !.env.example
 .next/
+.nuxt/
+.svelte-kit/
+templates/sveltekit/build/
 .output/
 .tanstack/
 dist/

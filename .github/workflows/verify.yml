@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        application: [react, nextjs, tanstack, solidjs, node]
+        application: [react, nextjs, tanstack, solidjs, vue, nuxt, svelte, sveltekit, node]
     defaults:
       run:
         working-directory: /tmp/standalone-example
@@ -39,7 +39,7 @@ jobs:
       - name: Copy this application outside the repository
         working-directory: ${{ github.workspace }}
         run: |
-          rsync -a --exclude=.DS_Store --exclude=node_modules --exclude=dist --exclude=out --exclude=.next --exclude=.output --exclude=.tanstack "templates/${{ matrix.application }}/" "/tmp/standalone-example/"
+          rsync -a --exclude=.DS_Store --exclude=node_modules --exclude=dist --exclude=out --exclude=.next --exclude=.nuxt --exclude=.svelte-kit --exclude=build --exclude=.output --exclude=.tanstack "templates/${{ matrix.application }}/" "/tmp/standalone-example/"
       - name: Install this application's dependencies
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
