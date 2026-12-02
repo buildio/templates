@@ -1,4 +1,0 @@
-interface:
-  display_name: "Build"
-  short_description: "Deploy templates and apps to Build.io"
-  default_prompt: "Use $build to deploy the selected template to Build.io and verify it."
