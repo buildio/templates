@@ -4,13 +4,13 @@
 
 ![Ruby + Sinatra task board with Build styling](docs/screenshot.webp)
 
-A standalone JSON task API and plain JavaScript UI using Ruby 3.4, Sinatra, and Puma. Copy this directory anywhere; it owns its dependencies, assets, tests, and Dockerfile. No Node.js, frontend build, or database is required.
+A standalone JSON task API and plain JavaScript UI using Ruby 4.0, Sinatra, and Puma. Copy this directory anywhere; it owns its dependencies, assets, tests, and Dockerfile. No Node.js, frontend build, or database is required.
 
 Tasks are shared within one process and survive page reloads. Restarting or redeploying restores sample tasks. Keep one instance: additional workers or replicas have separate stores. This sample has no authentication or durable storage.
 
 ## Run
 
-From this directory, with Ruby 3.4 and Bundler installed:
+From this directory, with Ruby 4.0 and Bundler installed:
 
 ```sh
 bundle install

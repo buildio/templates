@@ -8,7 +8,7 @@ SvelteKit 3 with Svelte 5 runes and static generation. Create, edit, complete, d
 
 ## Run
 
-Use Node.js 24.12 or newer within Node 24, and npm from this directory:
+Use Node.js 26 LTS, and npm from this directory:
 
 ```sh
 npm ci

@@ -1,4 +1,4 @@
-FROM golang:1.27-bookworm AS build
+FROM golang:1.27.4-bookworm AS build
 WORKDIR /app
 ENV GOTOOLCHAIN=local
 COPY go.mod ./

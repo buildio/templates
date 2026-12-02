@@ -4,13 +4,13 @@
 
 ![Ruby on Rails task board](docs/screenshot.webp)
 
-A standalone Rails 8.1 JSON task API and plain JavaScript UI, running on Ruby 3.4 and Puma. Copy this directory anywhere; it owns its dependencies, assets, tests, and Dockerfile. No Node.js, frontend build, or database is required.
+A standalone Rails 8.1 JSON task API and plain JavaScript UI, running on Ruby 4.0 and Puma. Copy this directory anywhere; it owns its dependencies, assets, tests, and Dockerfile. No Node.js, frontend build, or database is required.
 
 Tasks are shared within one process and survive page reloads. Restarting or redeploying restores sample tasks. Keep **one instance and one Puma worker process**: additional workers or replicas have separate stores. This example has no authentication or durable storage.
 
 ## Run
 
-With Ruby 3.4 and Bundler installed, from this directory:
+With Ruby 4.0 and Bundler installed, from this directory:
 
 ```sh
 bundle install

@@ -8,7 +8,7 @@ React components and hooks with Vite. Create, edit, complete, delete, filter, an
 
 ## Run
 
-Use Node.js 24 and npm from this directory:
+Use Node.js 26 and npm from this directory:
 
 ```sh
 npm ci

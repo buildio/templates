@@ -1,4 +1,4 @@
-FROM python:3.14-slim-bookworm
+FROM python:3.15.2-slim-bookworm
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 HOST=0.0.0.0 PORT=5150
 COPY requirements.txt ./

@@ -1,4 +1,4 @@
-import { render } from 'solid-js/web'
+import { render } from '@solidjs/web'
 import { TaskBoard } from './lib/task-board'
 import './theme.css'
 

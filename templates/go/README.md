@@ -10,7 +10,7 @@ Tasks are shared within one process and survive page reloads. Restarting or rede
 
 ## Run and build
 
-From this directory, with Go 1.27 installed:
+From this directory, with Go 1.27.4 or newer installed:
 
 ```sh
 go run .

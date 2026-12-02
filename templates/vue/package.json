@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24.12 <25"
+    "node": ">=26 <27"
   },
   "scripts": {
     "dev": "node --env-file-if-exists=.env --run dev:vite",
@@ -16,15 +16,15 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "vue": "3.5.45"
+    "vue": "3.5.46"
   },
   "devDependencies": {
-    "vite": "8.3.8",
-    "@vitejs/plugin-vue": "6.0.10",
+    "vite": "8.4.1",
+    "@vitejs/plugin-vue": "6.1.1",
     "vue-tsc": "3.3.14",
-    "@types/node": "24.19.2",
-    "typescript": "5.9.3",
+    "@types/node": "26.6.11",
+    "typescript": "6.0.3",
     "tsx": "4.23.15",
-    "@playwright/test": "1.65.0"
+    "@playwright/test": "1.65.2"
   }
 }

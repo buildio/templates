@@ -14,7 +14,13 @@ Standalone application templates for Build.io. Each folder under `templates/` co
 
 There is no root package installation or shared runtime. Requirements, configuration, and commands belong to each template's README.
 
-For automated deployment, use the [Build skill](skills/build/SKILL.md): `$build <template>`.
+Automated deployment is maintained in the [Build skills repository](https://github.com/buildio/skills) as `build-deploy`. Install it from `buildio/skills`:
+
+```sh
+npx skills add buildio/skills --skill build-deploy --agent codex claude-code
+```
+
+Invoke `$build-deploy <template>` in Codex or `/build-deploy <template>` in Claude Code.
 
 ## Templates
 
@@ -52,6 +58,5 @@ For automated deployment, use the [Build skill](skills/build/SKILL.md): `$build 
 
 - [`templates/`](templates/): independent apps; start with the README inside each directory.
 - [`examples.json`](examples.json): machine-readable template catalog.
-- [`skills/build/`](skills/build/): automated Build.io deployment workflow.
 - [`.github/workflows/verify.yml`](.github/workflows/verify.yml): repository verification workflow.
 - [`assets/`](assets/): README artwork.

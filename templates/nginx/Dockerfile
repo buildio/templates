@@ -1,4 +1,4 @@
-FROM nginx:1.30.6-alpine
+FROM nginx:1.30.8-alpine
 RUN rm -f /etc/nginx/conf.d/default.conf && rm -rf /usr/share/nginx/html/*
 COPY config/nginx.conf.template /etc/nginx/templates/nginx.conf.template
 COPY public/ /usr/share/nginx/html/

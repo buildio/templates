@@ -4,16 +4,16 @@
 
 ![Python + Flask task board with Build styling](docs/screenshot.webp)
 
-A standalone JSON task API and plain JavaScript UI using Python 3.14, Flask, and Gunicorn. Copy this directory anywhere; it owns its dependencies, assets, tests, and Dockerfile. No frontend build or database is required.
+A standalone JSON task API and plain JavaScript UI using Python 3.15, Flask, and Gunicorn. Copy this directory anywhere; it owns its dependencies, assets, tests, and Dockerfile. No frontend build or database is required.
 
 Tasks are shared within one worker and survive page reloads. Restarting or redeploying restores sample tasks. Keep one instance: additional workers or replicas have separate stores. This sample has no authentication or durable storage.
 
 ## Run
 
-From this directory, with Python 3.14 installed:
+From this directory, with Python 3.15 installed:
 
 ```sh
-python3.14 -m venv .venv
+python3.15 -m venv .venv
 . .venv/bin/activate
 python -m pip install --no-deps -r requirements.txt
 python -m pip check

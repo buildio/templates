@@ -8,12 +8,14 @@ Vue 3 single-file components and Composition API with Vite. Create, edit, comple
 
 ## Run
 
-Use Node.js 24.12 or newer within the Node 24 release line, and npm from this directory:
+Use Node.js 26 LTS, and npm from this directory:
 
 ```sh
 npm ci
 npm run dev
 ```
+
+Type checking uses TypeScript 6.0.3 because vue-tsc 3.3.14 loads compiler APIs removed in TypeScript 7.
 
 Open http://localhost:5104.
 

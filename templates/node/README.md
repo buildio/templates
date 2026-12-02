@@ -4,13 +4,13 @@
 
 ![Node.js task board with Build styling](docs/screenshot.png)
 
-A standalone JSON task API and plain JavaScript UI using Node.js 24's built-in HTTP server. There are no runtime dependencies, frontend build, or database. Copy this directory anywhere; it owns its assets, development dependencies, tests, and Dockerfile.
+A standalone JSON task API and plain JavaScript UI using Node.js 26's built-in HTTP server. There are no runtime dependencies, frontend build, or database. Copy this directory anywhere; it owns its assets, development dependencies, tests, and Dockerfile.
 
 Tasks are shared within one process and survive page reloads. Restarting or redeploying restores sample tasks. Keep one instance: additional workers or replicas have separate stores. This sample has no authentication or durable storage.
 
 ## Run
 
-With Node.js 24 and npm installed, from this directory:
+With Node.js 26 and npm installed, from this directory:
 
 ```sh
 npm ci
@@ -58,6 +58,6 @@ docker build -t example-node .
 docker run --rm -e PORT=3000 -p 3000:3000 example-node
 ```
 
-The non-root Node.js 24 runtime image excludes all development dependencies. Build.io can deploy it with the `dockerfile` stack; the server honors injected `PORT`. Keep one web instance, and configure `PUBLIC_ORIGIN` to the app's HTTPS URL.
+The non-root Node.js 26 runtime image excludes all development dependencies. Build.io can deploy it with the `dockerfile` stack; the server honors injected `PORT`. Keep one web instance, and configure `PUBLIC_ORIGIN` to the app's HTTPS URL.
 
 `server.mjs` owns storage and routes, `public/` owns the UI, and `test/` owns API and browser checks.

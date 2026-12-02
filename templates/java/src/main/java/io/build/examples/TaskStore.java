@@ -1,7 +1,7 @@
 package io.build.examples;
 
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.node.JsonNodeFactory;
 import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -28,12 +28,12 @@ public class TaskStore {
         return task.deepCopy();
     }
     public synchronized ObjectNode update(String id, ObjectNode value) {
-        for (ObjectNode task : tasks) if (task.path("id").asText().equals(id)) {
+        for (ObjectNode task : tasks) if (task.path("id").asString().equals(id)) {
             task.setAll(value.deepCopy()); task.put("updatedAt", Instant.now().toString()); return task.deepCopy();
         }
         throw new TaskController.ApiError(404, "Task not found.");
     }
     public synchronized void delete(String id) {
-        if (!tasks.removeIf(task -> task.path("id").asText().equals(id))) throw new TaskController.ApiError(404, "Task not found.");
+        if (!tasks.removeIf(task -> task.path("id").asString().equals(id))) throw new TaskController.ApiError(404, "Task not found.");
     }
 }

@@ -4,11 +4,11 @@
 
 ![SolidJS task board with Build styling](docs/screenshot.webp)
 
-Solid 1.x signals and memos with Vite. Create, edit, complete, delete, filter, and reset tasks in browser memory; reloading restores sample data. This directory is a standalone app with its own dependencies, tests, and Dockerfile. No database is required.
+Solid 2.x signals and memos with Vite. Create, edit, complete, delete, filter, and reset tasks in browser memory; reloading restores sample data. This directory is a standalone app with its own dependencies, tests, and Dockerfile. No database is required.
 
 ## Run
 
-Use Node.js 24 and npm from this directory:
+Use Node.js 26 and npm from this directory:
 
 ```sh
 npm ci

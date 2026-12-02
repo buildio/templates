@@ -4,13 +4,13 @@
 
 ![Java + Spring Boot task board with Build styling](docs/screenshot.webp)
 
-A standalone JSON task API and plain JavaScript UI using Java 21, Spring Boot 3.5.16, and embedded Tomcat. Copy this directory anywhere; it owns its dependencies, assets, tests, and Dockerfile. No frontend build or database is required. Spring Boot's pinned parent manages the dependency and plugin versions.
+A standalone JSON task API and plain JavaScript UI using Java 27, Spring Boot 4.2.0, and embedded Tomcat. Copy this directory anywhere; it owns its dependencies, assets, tests, and Dockerfile. No frontend build or database is required. Spring Boot's pinned parent manages the dependency and plugin versions.
 
 Tasks share one thread-safe JVM store and survive page reloads. Restarting or redeploying restores sample tasks. Keep one instance: additional replicas have separate stores. This sample has no authentication or durable storage.
 
 ## Run
 
-From this directory, with Java 21 and Maven 3.9.11 installed:
+From this directory, with Java 27 and Maven 3.10.2 installed:
 
 ```sh
 mvn -B -ntp verify
@@ -57,6 +57,6 @@ docker build -t example-java .
 docker run --rm -e PORT=3000 -p 3000:3000 example-java
 ```
 
-The multistage image runs API tests before packaging and uses a non-root Java 21 JRE runtime. Build.io can deploy it with the `dockerfile` stack; Spring honors injected `PORT`. Memory is limited to 70% of the available container memory using `JAVA_TOOL_OPTIONS`.
+The multistage image runs API tests before packaging and uses a non-root Java 27 JRE runtime. Build.io can deploy it with the `dockerfile` stack; Spring honors injected `PORT`. Memory is limited to 70% of the available container memory using `JAVA_TOOL_OPTIONS`.
 
 `src/main/java/` owns storage/routes, `src/main/resources/static/` owns the UI, `src/test/` owns native tests, and `tests/` owns browser checks.

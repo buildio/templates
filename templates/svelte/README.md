@@ -8,7 +8,7 @@ Svelte 5 components and reactive runes with Vite. Create, edit, complete, delete
 
 ## Run
 
-Use Node.js 24.12 or newer within the Node 24 release line, and npm from this directory:
+Use Node.js 26 LTS, and npm from this directory:
 
 ```sh
 npm ci
@@ -49,4 +49,4 @@ docker run --rm -e PORT=3000 -p 3000:3000 example-svelte
 
 Open http://localhost:3000. The runtime image contains the static output and Node server and runs as a non-root user.
 
-UI: `src/TaskBoard.svelte`. Validation/fixtures: `src/lib/`. Styles: `src/theme.css` and `src/lib/task-board.css`. State uses Svelte's [$state](https://svelte.dev/docs/svelte/$state) and derived values. TypeScript 5.9 is pinned within the supported svelte-check peer range.
+UI: `src/TaskBoard.svelte`. Validation/fixtures: `src/lib/`. Styles: `src/theme.css` and `src/lib/task-board.css`. State uses Svelte's [$state](https://svelte.dev/docs/svelte/$state) and derived values. TypeScript 6 is pinned within the supported svelte-check peer range.
