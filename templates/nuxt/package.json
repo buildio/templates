@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24.15 <25" },
+  "engines": { "node": ">=26 <27" },
   "scripts": {
     "dev": "node --env-file-if-exists=.env --run dev:nuxt",
     "dev:nuxt": "nuxt dev --host 0.0.0.0 --port 5105",
@@ -15,15 +15,21 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "nuxt": "4.6.4",
-    "vue": "3.5.45",
-    "vue-router": "5.5.0"
+    "nuxt": "4.7.1",
+    "vue": "3.5.46",
+    "vue-router": "5.6.1"
+  },
+  "overrides": {
+    "@vercel/nft": {
+      "@mapbox/node-pre-gyp": "https://codeload.github.com/mapbox/node-pre-gyp/tar.gz/1531bad827a4a74ff4c16ade48b383ba903dda09"
+    },
+    "archiver": { "readdir-glob": "4.0.0" }
   },
   "devDependencies": {
-    "@playwright/test": "1.64.1",
-    "@types/node": "24.10.0",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
     "tsx": "4.23.15",
-    "typescript": "5.9.3",
+    "typescript": "6.0.3",
     "vue-tsc": "3.3.14"
   }
 }

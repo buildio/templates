@@ -1,10 +1,10 @@
-FROM ruby:3.4-slim-bookworm AS build
+FROM ruby:4.0.10-slim-bookworm AS build
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*
 COPY Gemfile Gemfile.lock ./
 RUN bundle config set without test && bundle config set frozen true && bundle install
 
-FROM ruby:3.4-slim-bookworm
+FROM ruby:4.0.10-slim-bookworm
 WORKDIR /app
 RUN useradd --create-home --uid 1000 app
 COPY --from=build /usr/local/bundle /usr/local/bundle

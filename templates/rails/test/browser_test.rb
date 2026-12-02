@@ -68,7 +68,7 @@ class RailsBrowserTest < Minitest::Test
   end
 
   def test_page_and_asset_handling
-    @browser.goto(BROWSER_BASE_URL)
+    @browser.go_to(BROWSER_BASE_URL)
     wait_until { @browser.at_css("h1")&.text == "Ruby on Rails" }
     assert_equal "Ruby on Rails", @browser.at_css("h1").text
     response = Net::HTTP.get_response(URI("#{BROWSER_BASE_URL}/assets/missing.js"))
@@ -79,7 +79,7 @@ class RailsBrowserTest < Minitest::Test
   def test_task_crud_survives_reload
     title = "Rails browser task #{Process.pid}-#{Time.now.to_i}-#{rand(100000)}"
     edited = "#{title} edited"
-    @browser.goto(BROWSER_BASE_URL)
+    @browser.go_to(BROWSER_BASE_URL)
     wait_until { @browser.at_css("#new-task") && !@browser.evaluate("document.querySelector('#new-task').disabled") }
     fill("#new-task", title)
     @browser.at_css("#create-task button").click
@@ -91,7 +91,7 @@ class RailsBrowserTest < Minitest::Test
     wait_until { row_for(edited) && !@browser.evaluate("document.querySelector('#new-task').disabled") }
     row_for(edited).at_css("input[type=checkbox]").click
     wait_until { row_for(edited)&.at_css(".task-title")&.attribute("class")&.include?("completed") && !@browser.evaluate("document.querySelector('#new-task').disabled") }
-    @browser.goto(BROWSER_BASE_URL)
+    @browser.go_to(BROWSER_BASE_URL)
     wait_until { row_for(edited)&.at_css(".task-title")&.attribute("class")&.include?("completed") }
     assert row_for(edited), "The server-memory task should survive a page reload."
     row_for(edited).css("button").find { |button| button.text == "Delete" }.click

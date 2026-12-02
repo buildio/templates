@@ -8,7 +8,7 @@ TanStack Start in SPA mode, with React, file-based routing, and an `/about` page
 
 ## Run
 
-Use Node.js 24 and npm from this directory:
+Use Node.js 26 and npm from this directory:
 
 ```sh
 npm ci

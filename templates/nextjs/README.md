@@ -8,7 +8,7 @@ Next.js App Router with a client-side task board. Create, edit, complete, delete
 
 ## Run
 
-Use Node.js 24 and npm from this directory:
+Use Node.js 26 and npm from this directory:
 
 ```sh
 npm ci

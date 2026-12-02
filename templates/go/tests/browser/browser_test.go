@@ -121,7 +121,7 @@ func browser(t *testing.T) (context.Context, func()) {
 	ctx, timeout := context.WithTimeout(ctx, 30*time.Second)
 	var mu sync.Mutex
 	var errors []string
-	chromedp.ListenTarget(ctx, func(event any) {
+	listenErr := chromedp.Listen(ctx, func(event any) {
 		if exception, ok := event.(*runtime.EventExceptionThrown); ok {
 			mu.Lock()
 			errors = append(errors, exception.ExceptionDetails.Text)
@@ -138,26 +138,37 @@ func browser(t *testing.T) (context.Context, func()) {
 			t.Errorf("browser page errors: %v", errors)
 		}
 	}
+	if listenErr != nil {
+		cleanup()
+		t.Fatal(listenErr)
+	}
 	return ctx, cleanup
 }
 func js(value string) string { encoded, _ := json.Marshal(value); return string(encoded) }
 func row(title string) string {
 	return `Array.from(document.querySelectorAll('#tasks > li')).find(row => row.querySelector('.task-title')?.textContent === ` + js(title) + `)`
 }
-func waitIdle() chromedp.Action {
-	return chromedp.Poll(`document.querySelector('#new-task') && !document.querySelector('#new-task').disabled`, nil)
+func waitIdle() chromedp.Action[chromedp.Void] {
+	return chromedp.Poll[chromedp.Void](`document.querySelector('#new-task') && !document.querySelector('#new-task').disabled`)
 }
-func act(ctx context.Context, t *testing.T, actions ...chromedp.Action) {
+func act(ctx context.Context, t *testing.T, actions ...chromedp.Action[chromedp.Void]) {
 	t.Helper()
-	if err := chromedp.Run(ctx, actions...); err != nil {
+	if err := chromedp.Do(ctx, actions...); err != nil {
 		t.Fatal(err)
 	}
 }
 func TestPageAndAssetHandling(t *testing.T) {
 	ctx, close := browser(t)
 	defer close()
-	var heading, status string
-	act(ctx, t, chromedp.Navigate(baseURL), chromedp.WaitVisible("h1"), waitIdle(), chromedp.Text("h1", &heading), chromedp.Evaluate(`document.querySelector('#error').textContent`, &status))
+	act(ctx, t, chromedp.Navigate(baseURL), chromedp.WaitVisible("h1"), waitIdle())
+	heading, err := chromedp.Run(ctx, chromedp.Text("h1"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	status, err := chromedp.Run(ctx, chromedp.TextContent("#error"))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if heading != "Go + net/http" || status != "" {
 		t.Fatalf("heading=%q error=%q", heading, status)
 	}
@@ -180,10 +191,10 @@ func TestTaskCRUDPersistsAcrossReload(t *testing.T) {
 	title := "Go browser task " + hex.EncodeToString(id)
 	edited := title + " edited"
 	defer cleanTasks(t, title, edited)
-	act(ctx, t, chromedp.Navigate(baseURL), chromedp.WaitVisible("#new-task"), waitIdle(), chromedp.SetValue("#new-task", title), chromedp.Click("#create-task button"), chromedp.Poll(`Boolean(`+row(title)+`)`, nil), waitIdle())
-	act(ctx, t, chromedp.Evaluate(`Array.from((`+row(title)+`).querySelectorAll('button')).find(button => button.textContent === 'Edit').click()`, nil), chromedp.WaitVisible(".edit-task input"), chromedp.SetValue(".edit-task input", edited), chromedp.Click(".edit-task button[type=submit]"), chromedp.Poll(`Boolean(`+row(edited)+`)`, nil), waitIdle())
-	act(ctx, t, chromedp.Evaluate(`(`+row(edited)+`).querySelector('input[type=checkbox]').click()`, nil), chromedp.Poll(`Boolean((`+row(edited)+`)?.querySelector('input[type=checkbox]').checked)`, nil), waitIdle(), chromedp.Reload(), chromedp.Poll(`Boolean((`+row(edited)+`)?.querySelector('input[type=checkbox]').checked)`, nil), waitIdle())
-	act(ctx, t, chromedp.Evaluate(`Array.from((`+row(edited)+`).querySelectorAll('button')).find(button => button.textContent === 'Delete').click()`, nil), chromedp.Poll(`!(`+row(edited)+`)`, nil), waitIdle())
+	act(ctx, t, chromedp.Navigate(baseURL), chromedp.WaitVisible("#new-task"), waitIdle(), chromedp.SetValue("#new-task", title), chromedp.Click("#create-task button"), chromedp.Poll[chromedp.Void](`Boolean(`+row(title)+`)`), waitIdle())
+	act(ctx, t, chromedp.Evaluate[chromedp.Void](`Array.from((`+row(title)+`).querySelectorAll('button')).find(button => button.textContent === 'Edit').click()`), chromedp.WaitVisible(".edit-task input"), chromedp.SetValue(".edit-task input", edited), chromedp.Click(".edit-task button[type=submit]"), chromedp.Poll[chromedp.Void](`Boolean(`+row(edited)+`)`), waitIdle())
+	act(ctx, t, chromedp.Evaluate[chromedp.Void](`(`+row(edited)+`).querySelector('input[type=checkbox]').click()`), chromedp.Poll[chromedp.Void](`Boolean((`+row(edited)+`)?.querySelector('input[type=checkbox]').checked)`), waitIdle(), chromedp.Reload(), chromedp.Poll[chromedp.Void](`Boolean((`+row(edited)+`)?.querySelector('input[type=checkbox]').checked)`), waitIdle())
+	act(ctx, t, chromedp.Evaluate[chromedp.Void](`Array.from((`+row(edited)+`).querySelectorAll('button')).find(button => button.textContent === 'Delete').click()`), chromedp.Poll[chromedp.Void](`!(`+row(edited)+`)`), waitIdle())
 }
 func cleanTasks(t *testing.T, titles ...string) {
 	t.Helper()

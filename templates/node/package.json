@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Standalone Node.js HTTP task API and plain JavaScript UI.",
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "node --watch --env-file-if-exists=.env server.mjs",
@@ -16,6 +16,6 @@
     "test:e2e": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "1.64.1"
+    "@playwright/test": "1.65.2"
   }
 }

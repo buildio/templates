@@ -1,4 +1,4 @@
-import { For, Show, createMemo, createSignal, onCleanup, onMount } from 'solid-js'
+import { For, Show, createMemo, createSignal, onCleanup, onSettled } from 'solid-js'
 import type { ChecklistItem, Task, TaskPatch } from './contracts'
 import { parseTaskInput, parseTaskPatch } from './contracts'
 import { createDemoTasks } from './demo-data'
@@ -77,7 +77,7 @@ function TaskRow(props: {
           <div class="task-row">
             <label class="task-check">
               <input type="checkbox" checked={props.task.completed} disabled={props.busy} onChange={event => void props.update(props.task.id, { completed: event.currentTarget.checked })} />
-              <span classList={{ 'task-completed': props.task.completed }}>{props.task.title}</span>
+              <span class={{ 'task-completed': props.task.completed }}>{props.task.title}</span>
             </label>
             <div class="actions">
               <button type="button" class="button-secondary" disabled={props.busy} onClick={edit} aria-label={`Edit ${props.task.title}`}>Edit</button>
@@ -103,7 +103,7 @@ function TaskRow(props: {
         </>
       }>
         <form class="edit-form" onSubmit={event => void save(event)}>
-          <label>Task title<input value={title()} maxLength={160} required onInput={event => setTitle(event.currentTarget.value)} /></label>
+          <label>Task title<input value={title()} maxlength={160} required onInput={event => setTitle(event.currentTarget.value)} /></label>
           <Show when={props.documents}>
             <label>Tags, separated by commas<input value={tagText()} onInput={event => setTagText(event.currentTarget.value)} /></label>
             <label>Checklist, one item per line<textarea rows={3} value={checklistText()} onInput={event => setChecklistText(event.currentTarget.value)} /></label>
@@ -153,7 +153,7 @@ export function TaskBoard(props: BoardProps) {
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     if (props.mode === 'server') void operate(load, false)
   })
   onCleanup(() => controller.abort())
@@ -201,7 +201,7 @@ export function TaskBoard(props: BoardProps) {
       </div>
       <section class="panel" aria-label="Add a task"><div class="window-bar"><h2>Add a task</h2><span class="window-lines" aria-hidden="true" /></div><div class="panel-body">
         <form class="task-form" onSubmit={event => void add(event)}>
-          <label>New task<input name="title" placeholder="What will you build next?" required maxLength={160} value={title()} disabled={busy()} onInput={event => setTitle(event.currentTarget.value)} /></label>
+          <label>New task<input name="title" placeholder="What will you build next?" required maxlength={160} value={title()} disabled={busy()} onInput={event => setTitle(event.currentTarget.value)} /></label>
           <Show when={props.documents}>
             <label>Tags<input placeholder="work, learning" value={tagText()} disabled={busy()} onInput={event => setTagText(event.currentTarget.value)} /></label>
             <label>Checklist, one item per line<textarea rows={2} value={checklistText()} disabled={busy()} onInput={event => setChecklistText(event.currentTarget.value)} /></label>
@@ -210,9 +210,9 @@ export function TaskBoard(props: BoardProps) {
         </form></div>
       </section>
       <Show when={error()}><p class="error" role="alert">{error()}</p></Show>
-      <section class="panel" aria-label="Tasks" aria-busy={busy()}><div class="window-bar"><h2>Task board</h2><span class="window-lines" aria-hidden="true" /></div><div class="panel-body">
+      <section class="panel" aria-label="Tasks" aria-busy={busy() ? 'true' : 'false'}><div class="window-bar"><h2>Task board</h2><span class="window-lines" aria-hidden="true" /></div><div class="panel-body">
         <div class="toolbar">
-          <div class="filters" aria-label="Filter tasks"><For each={['all', 'active', 'completed'] as const}>{option => <button type="button" class="button-secondary" aria-pressed={filter() === option} onClick={() => setFilter(option)}>{option[0].toUpperCase() + option.slice(1)}</button>}</For></div>
+          <div class="filters" aria-label="Filter tasks"><For each={['all', 'active', 'completed'] as const}>{option => <button type="button" class="button-secondary" aria-pressed={filter() === option ? 'true' : 'false'} onClick={() => setFilter(option)}>{option[0].toUpperCase() + option.slice(1)}</button>}</For></div>
           <Show when={props.mode === 'memory'} fallback={<button type="button" class="button-secondary" disabled={busy()} onClick={() => void operate(load, false)}>Refresh</button>}>
             <button type="button" class="button-secondary" disabled={busy()} onClick={() => { setTasks(createDemoTasks()); setError('') }}>Reset demo</button>
           </Show>
@@ -222,7 +222,7 @@ export function TaskBoard(props: BoardProps) {
         </Show></div>
       </section>
       <p class="muted footer-note">{props.mode === 'memory' ? 'Everything lives in this tab. Reloading the page restores the sample tasks.' : 'Writes go through SolidStart API routes to the selected managed service.'}</p>
-      <footer class="site-footer"><span>Build examples</span><span>Solid 1.x · Vite · browser memory</span></footer>
+      <footer class="site-footer"><span>Build examples</span><span>Solid 2.x · Vite · browser memory</span></footer>
     </main>
   )
 }

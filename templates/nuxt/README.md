@@ -8,14 +8,22 @@ Nuxt 4 with Vue 3 and static generation. Create, edit, complete, delete, filter,
 
 ## Run
 
-Use Node.js 24.15 or newer within Node 24, and npm from this directory:
+Use Node.js 26 LTS, and npm from this directory:
 
 ```sh
 npm ci
 npm run dev
 ```
 
+Type checking uses TypeScript 6.0.3 because vue-tsc 3.3.14 loads compiler APIs removed in TypeScript 7.
+
 Open http://localhost:5105.
+
+### Build dependency overrides
+
+The lockfile pins the tar 8 compatibility change for `@mapbox/node-pre-gyp` to a specific commit for `@vercel/nft`. A direct tar 8 override breaks the native-binary install and packaging APIs in the published parent. Remove this override once the tracer resolves a published parent that supports tar 8. [Upstream change](https://github.com/mapbox/node-pre-gyp/pull/1032)
+
+The `archiver` override selects `readdir-glob` 4 so archive globbing uses the patched minimatch 11. Remove it once Archiver declares a compatible version. After either change, regenerate the lockfile and run `npm audit` and the template tests.
 
 ## Production
 

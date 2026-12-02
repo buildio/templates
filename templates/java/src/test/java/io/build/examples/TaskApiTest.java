@@ -1,10 +1,10 @@
 package io.build.examples;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
@@ -31,11 +31,11 @@ class TaskApiTest {
     }
     @Test void completeCrudRetainsMetadataAndDefensiveCopies() throws Exception {
         JsonNode task = body(post("/api/tasks").contentType("application/json").content("{\"title\":\"  Created in test  \",\"tags\":[\" x \",\"x\"],\"checklist\":[{\"id\":\"a\",\"text\":\" Check it \",\"completed\":false}]}"),201).get("task");
-        String path = "/api/tasks/" + task.get("id").asText();
+        String path = "/api/tasks/" + task.get("id").asString();
         try {
-            assertEquals("Created in test", task.get("title").asText());
+            assertEquals("Created in test", task.get("title").asString());
             assertEquals(1, task.get("tags").size());
-            assertEquals("Check it", task.get("checklist").get(0).get("text").asText());
+            assertEquals("Check it", task.get("checklist").get(0).get("text").asString());
             JsonNode updated = body(patch(path).contentType("application/json").content("{\"title\":\"Edited\",\"completed\":true}"),200).get("task");
             assertTrue(updated.get("completed").asBoolean());
             assertEquals(task.get("createdAt"), updated.get("createdAt"));
@@ -45,7 +45,7 @@ class TaskApiTest {
         mvc.perform(delete(path)).andExpect(status().isNotFound());
         TaskStore first = new TaskStore();
         var copy = first.list(); copy.get(0).put("title", "mutated copy");
-        assertNotEquals("mutated copy", first.list().get(0).get("title").asText());
+        assertNotEquals("mutated copy", first.list().get(0).get("title").asString());
         assertEquals(2, new TaskStore().list().size());
     }
     @Test void rejectsInvalidPayloadsWithoutMutation() throws Exception {
@@ -66,6 +66,6 @@ class TaskApiTest {
         mvc.perform(post("/api/tasks").header("Sec-Fetch-Site", "cross-site").contentType("application/json").content("{\"title\":\"blocked\"}")).andExpect(status().isForbidden());
         mvc.perform(delete("/api/tasks/not-a-uuid")).andExpect(status().isBadRequest());
         JsonNode task = body(post("/api/tasks").header("Host","localhost").header("Origin","http://localhost").contentType("application/vnd.example+json").content("{\"title\":\"same origin\"}"),201).get("task");
-        mvc.perform(delete("/api/tasks/" + task.get("id").asText())).andExpect(status().isNoContent());
+        mvc.perform(delete("/api/tasks/" + task.get("id").asString())).andExpect(status().isNoContent());
     }
 }

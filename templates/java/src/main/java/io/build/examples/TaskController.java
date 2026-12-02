@@ -1,8 +1,8 @@
 package io.build.examples;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
@@ -46,11 +46,11 @@ public class TaskController {
         JsonNode value;
         try {
             String decoded = java.nio.charset.StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(raw)).toString();
-            value = json.reader().with(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_TRAILING_TOKENS).readTree(decoded);
+            value = json.reader().with(tools.jackson.databind.DeserializationFeature.FAIL_ON_TRAILING_TOKENS).readTree(decoded);
         } catch (IOException | RuntimeException error) { throw new ApiError(400, "The body must contain valid UTF-8 JSON."); }
         if (value == null || !value.isObject() || value.isEmpty()) throw new ApiError(400, "Expected a nonempty JSON object.");
         Set<String> allowed = Set.of("title", "completed", "tags", "checklist");
-        value.fieldNames().forEachRemaining(key -> { if (!allowed.contains(key)) throw new ApiError(400, "Unknown task field."); });
+        value.propertyNames().forEach(key -> { if (!allowed.contains(key)) throw new ApiError(400, "Unknown task field."); });
         if (create && !value.has("title")) throw new ApiError(400, "Title is required.");
         ObjectNode result = json.createObjectNode();
         if (value.has("title")) result.put("title", text(value.get("title"), "Title", 160));
@@ -79,8 +79,8 @@ public class TaskController {
         return result;
     }
     private String text(JsonNode value, String label, int limit) {
-        if (value == null || !value.isTextual()) throw new ApiError(400, label + " must be text.");
-        String str = value.textValue().strip();
+        if (value == null || !value.isString()) throw new ApiError(400, label + " must be text.");
+        String str = value.stringValue().strip();
         if (str.isEmpty() || str.codePointCount(0, str.length()) > limit) throw new ApiError(400, label + " must contain 1–" + limit + " characters.");
         for (int i = 0; i < str.length(); i++) {
             char c = str.charAt(i);

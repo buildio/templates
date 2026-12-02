@@ -4,7 +4,7 @@
 
 ![Nginx landing page with Build styling](docs/screenshot.webp)
 
-A standalone landing page using HTML, CSS, and Nginx 1.30.6. Copy this directory anywhere; it owns its content, configuration, Dockerfile, and tests. The page works without JavaScript, a frontend build, application server, or database.
+A standalone landing page using HTML, CSS, and Nginx 1.30.8. Copy this directory anywhere; it owns its content, configuration, Dockerfile, and tests. The page works without JavaScript, a frontend build, application server, or database.
 
 ## Run
 
@@ -63,4 +63,4 @@ On Linux, use `python -m playwright install --with-deps chromium` for browser sy
 
 Both commands accept `BASE_URL=https://your-site.onbld.com` to test a deployed site without starting Docker. HTTP image-startup checks are skipped in that mode. Optional `SCREENSHOT_PATH=/tmp/site.png` saves a desktop browser screenshot.
 
-The runtime image uses the [official Nginx Docker image](https://hub.docker.com/_/nginx), pinned to the [1.30.6 stable release](https://nginx.org/en/download.html). Browser-test dependencies are development tools and are excluded from the runtime image.
+The runtime image uses the [official Nginx Docker image](https://hub.docker.com/_/nginx), pinned to the [1.30.8 stable release](https://nginx.org/en/download.html). Browser-test dependencies are development tools and are excluded from the runtime image.
