@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme-banner.svg" width="1200" alt="Build examples: fifteen independent templates across frontend apps, backend APIs, and static sites.">
+  <img src="assets/readme-banner.svg" width="1200" alt="Build examples: 15 templates across 8 frontend apps, 6 backend APIs, and 1 static site.">
 </p>
 
 # Build examples
@@ -14,10 +14,10 @@ Standalone application templates for Build.io. Each folder under `templates/` co
 
 There is no root package installation or shared runtime. Requirements, configuration, and commands belong to each template's README.
 
-Automated deployment is maintained in the [Build skills repository](https://github.com/buildio/skills) as `build-deploy`. Install it from `buildio/skills`:
+Install the `build-deploy` skill for Codex and Claude Code from the [Build agent plugins repository](https://github.com/buildio/agent-plugins).
 
 ```sh
-npx skills add buildio/skills --skill build-deploy --agent codex claude-code
+npx skills add buildio/agent-plugins --skill build-deploy --agent codex claude-code
 ```
 
 Invoke `$build-deploy <template>` in Codex or `/build-deploy <template>` in Claude Code.
